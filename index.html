@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Countdown Meridiano Sud – Sole e Luna</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=zodiak@500,700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --bg:#f7f6f2; --surface:#f9f8f5; --surface-2:#ffffff; --border:#d4d1ca; --text:#28251d; --muted:#6f6d67;
+      --primary:#01696f; --primary-2:#0c4e54; --accent:#b85c38; --ok:#437a22; --warn:#964219;
+      --shadow:0 10px 30px rgba(40,37,29,.08); --radius:20px;
+      --font-body:'Satoshi', system-ui, sans-serif; --font-display:'Zodiak', Georgia, serif;
+    }
+    [data-theme="dark"] {
+      --bg:#171614; --surface:#1c1b19; --surface-2:#22211f; --border:#393836; --text:#e7e2d8; --muted:#a6a096;
+      --primary:#4f98a3; --primary-2:#75b2bb; --accent:#e09d76; --ok:#85b76a; --warn:#d59a72;
+      --shadow:0 10px 30px rgba(0,0,0,.28);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; font-family:var(--font-body); background:linear-gradient(180deg,var(--bg),var(--surface)); color:var(--text);
+      line-height:1.55;
+    }
+    .wrap { max-width:1200px; margin:0 auto; padding:24px; }
+    .topbar {
+      display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:20px;
+    }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .logo {
+      width:44px; height:44px; border-radius:50%; border:1px solid var(--border); background:var(--surface-2);
+      display:grid; place-items:center; box-shadow:var(--shadow);
+    }
+    .logo svg { width:28px; height:28px; }
+    h1 { margin:0; font-family:var(--font-display); font-size:clamp(2rem,4vw,3.6rem); line-height:1.05; }
+    .sub { margin-top:6px; color:var(--muted); max-width:72ch; }
+    .controls { display:flex; gap:10px; flex-wrap:wrap; }
+    button, select {
+      font:inherit; color:inherit; background:var(--surface-2); border:1px solid var(--border); border-radius:999px;
+      padding:12px 16px; cursor:pointer;
+    }
+    button.primary { background:var(--primary); color:#fff; border-color:transparent; }
+    .hero {
+      background:var(--surface); border:1px solid var(--border); border-radius:28px; padding:24px; box-shadow:var(--shadow);
+      margin-bottom:20px;
+    }
+    .hero-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:18px; }
+    .note, .legend, .city-card {
+      background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);
+    }
+    .note, .legend { padding:18px; }
+    .legend ul { margin:10px 0 0; padding-left:18px; }
+    .meta {
+      display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px;
+    }
+    .pill { border:1px solid var(--border); background:var(--surface-2); border-radius:18px; padding:12px 14px; }
+    .cities {
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;
+    }
+    .city-card { padding:18px; }
+    .city-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .city-name { font-size:1.35rem; font-weight:700; }
+    .coords { color:var(--muted); font-size:.95rem; }
+    .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .event {
+      border:1px solid var(--border); border-radius:18px; padding:14px; background:linear-gradient(180deg,var(--surface),var(--surface-2));
+    }
+    .event h3 { margin:0 0 10px; font-size:1rem; }
+    .time { font-size:1.55rem; font-weight:700; letter-spacing:.02em; }
+    .count { font-variant-numeric:tabular-nums; margin-top:6px; color:var(--primary); font-weight:700; }
+    .status { margin-top:6px; color:var(--muted); font-size:.95rem; }
+    .badge {
+      display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:8px 12px; font-size:.85rem;
+      background:rgba(1,105,111,.10); color:var(--primary); border:1px solid rgba(1,105,111,.20);
+    }
+    .footer { margin-top:18px; color:var(--muted); font-size:.94rem; }
+    @media (max-width:900px){
+      .hero-grid,.cities,.grid2,.meta { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        
